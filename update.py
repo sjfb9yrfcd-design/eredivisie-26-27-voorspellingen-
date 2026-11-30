@@ -46,6 +46,17 @@ def parse(text):
     return table
 
 
+# Naam in de data -> mogelijke namen op teletekst
+ALIASES = {"Twente": ["FC Twente", "Twente"]}
+
+
+def lookup(table, club):
+    for name in (club, *ALIASES.get(club, [])):
+        if name in table:
+            return table[name]
+    return None
+
+
 def get_table():
     errors = []
     for url in URLS:
@@ -65,9 +76,9 @@ def main():
     hist_before = json.dumps(hist, sort_keys=True)
     stand_changed = False
     for club, c in data["clubs"].items():
-        if club not in table:
+        new = lookup(table, club)
+        if new is None:
             sys.exit(f"{club} staat niet in de teletekststand")
-        new = table[club]
         if new["played"] < c["played"]:
             sys.exit(f"{club}: minder wedstrijden dan eerder ({new['played']} < {c['played']}); niets aangepast")
         h = hist.setdefault(club, {})
@@ -84,7 +95,7 @@ def main():
         data["updated"] = datetime.datetime.now(ZoneInfo("Europe/Amsterdam")).date().isoformat()
     block = m.group(1) + "\n" + json.dumps(data, ensure_ascii=False, indent=1) + "\n" + m.group(3)
     open(INDEX, "w", encoding="utf-8").write(src[:m.start()] + block + src[m.end():])
-    print("Bijgewerkt:", {k: v for k, v in table.items() if k in data["clubs"]})
+    print("Bijgewerkt:", {k: lookup(table, k) for k in data["clubs"]})
 
 
 if __name__ == "__main__":
