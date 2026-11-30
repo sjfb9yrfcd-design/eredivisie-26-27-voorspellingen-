@@ -330,7 +330,7 @@ a.reset{display:inline-block;text-decoration:none}
 </script>
 <script>
 const DATA=JSON.parse(document.getElementById("data").textContent);
-const COL={Feyenoord:["#E2001A","#111111"],Ajax:["#D2122E","#b9bcc2"],PSV:["#D9141C","#2b2f36"],AZ:["#C8102E","#222222"],Twente:["#7B1FA2","#311B92"]};
+const COL={Feyenoord:["#E2001A","#111111"],Ajax:["#222222","#b9bcc2"],PSV:["#1565C0","#0B2F63"],AZ:["#E08A00","#7A4A00"],Twente:["#7B1FA2","#311B92"]};
 const NAMES=Object.keys(DATA.clubs),KEY="kampioen-2026-27-v2",OLD="kampioen-2026-27";
 const rem=n=>{const c=DATA.clubs[n];return c.opp.map((s,k)=>{const[o,h]=s.split(":");return{r:DATA.first+k,o,home:h==="h"}}).filter(g=>g.r>c.played)};
 let S={};NAMES.forEach(n=>S[n]={});
