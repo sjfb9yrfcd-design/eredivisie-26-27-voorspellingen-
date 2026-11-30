@@ -6,7 +6,7 @@
 <title>Wie wordt kampioen? Eredivisie 2026/27</title>
 <!-- Neem je later een eigen domein: vervang dan de 5 keer dat hieronder het github.io-adres staat door je nieuwe adres (met https:// en een slash aan het eind).
      og-image.png moet in dezelfde map staan als index.html. -->
-<meta name="description" content="Vul de resterende wedstrijden in en ontdek wie Eredivisie-kampioen 2026/27 wordt: Feyenoord, Ajax, PSV of AZ. Elke week bijgewerkt met de nieuwe stand.">
+<meta name="description" content="Vul de resterende wedstrijden in en ontdek wie Eredivisie-kampioen 2026/27 wordt: Feyenoord, Ajax, PSV, AZ of FC Twente. Elke week bijgewerkt met de nieuwe stand.">
 <link rel="canonical" href="https://sjfb9yrfcd-design.github.io/eredivisie-26-27-voorspellingen-/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://sjfb9yrfcd-design.github.io/eredivisie-26-27-voorspellingen-/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Wie wordt kampioen? Eredivisie 2026/27, met Feyenoord, Ajax, PSV en AZ">
+<meta property="og:image:alt" content="Wie wordt kampioen? Eredivisie 2026/27, met Feyenoord, Ajax, PSV, AZ en FC Twente">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Wie wordt kampioen? Eredivisie 2026/27">
 <meta name="twitter:description" content="Vul de resterende wedstrijden in en ontdek wie de titel pakt. Doe jij ook een voorspelling?">
@@ -31,7 +31,7 @@ main{max-width:760px;margin:0 auto;padding:28px 16px 56px}
 h1{font:700 26px/1.15 Georgia,"Times New Roman",serif;margin:0 0 6px;letter-spacing:-.01em}
 .sub{color:var(--mute);margin:0 0 22px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}
+.sum{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:22px}
 .card{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:6px;padding:10px 10px 9px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .card .n{font-weight:600}
 .card .p{font:700 24px/1.1 Georgia,serif;margin-top:2px}
@@ -89,7 +89,8 @@ a.reset{display:inline-block;text-decoration:none}
 .bars .bt{height:14px;background:#e3e5e9;border-radius:3px;overflow:hidden}
 .bars .bt>span{display:block;height:100%}
 .primary:hover{border-color:var(--ink);opacity:.9}
-@media(max-width:520px){main{padding:20px 12px 40px}.sum{grid-template-columns:repeat(2,1fr)}td,tbody th,th{padding:7px 4px}tbody th{font-size:14px}.pick button{min-width:32px}.pick{gap:3px}td.t{width:38px}.foot{flex-direction:column;align-items:flex-start}}
+@media(max-width:640px){.sum{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.sum>:last-child:nth-child(odd){grid-column:1/-1}main{padding:20px 12px 40px}.sum{grid-template-columns:repeat(2,1fr)}td,tbody th,th{padding:7px 4px}tbody th{font-size:14px}.pick button{min-width:32px}.pick{gap:3px}td.t{width:38px}.foot{flex-direction:column;align-items:flex-start}}
 @media(max-width:360px){.pick button{min-width:29px;font-size:12px}}
 </style>
 </head>
@@ -97,7 +98,7 @@ a.reset{display:inline-block;text-decoration:none}
 <main>
 <h1>Wie wordt kampioen?</h1>
 <p class="sub">Eredivisie 2026/27. Vul per wedstrijd 3, 1 of 0 punten in. Stand na speelronde <span id="asof"></span>, bijgewerkt op <span id="upd"></span>.</p>
-<h2 class="sr">Verwachte stand van de vier clubs</h2>
+<h2 class="sr">Verwachte stand van de vijf clubs</h2>
 <div class="sum" id="sum"></div>
 <nav aria-label="Kies een club of weergave"><div class="tabs" id="tabs"></div></nav>
 <div class="bar"></div>
@@ -108,13 +109,13 @@ a.reset{display:inline-block;text-decoration:none}
 <tbody id="rows"></tbody>
 </table></div>
 <div class="foot" id="foot"><span id="cnt"></span><button class="reset" id="reset" type="button">Wis dit team</button></div>
-<p class="sub" id="duelNote" style="margin-top:18px;font-size:13.5px">Duels tussen de vier clubs hebben het label onderling duel en een grijze achtergrond. Kies je bij het ene team 3 punten, dan krijgt de tegenstander automatisch 0 (en bij een gelijkspel krijgen beide 1 punt). Je invoer blijft bewaard in je browser; met een herstelcode ook online.</p>
+<p class="sub" id="duelNote" style="margin-top:18px;font-size:13.5px">Duels tussen de vijf clubs hebben het label onderling duel en een grijze achtergrond. Kies je bij het ene team 3 punten, dan krijgt de tegenstander automatisch 0 (en bij een gelijkspel krijgen beide 1 punt). Je invoer blijft bewaard in je browser; met een herstelcode ook online.</p>
 <section class="save" id="shareBox" aria-labelledby="shareH">
 <h2 id="shareH">Deel je voorspelling</h2>
 <p>Maak een plaatje van jouw verwachte eindstand en deel het met vrienden, of deel alleen de link.</p>
 <div class="row"><button type="button" class="reset primary" id="shareBtn">Maak plaatje</button><button type="button" class="reset" id="linkBtn">Deel link</button></div>
 <div id="shareOut" hidden>
-<img id="sharePrev" alt="Plaatje met jouw voorspelde eindstand van de vier clubs">
+<img id="sharePrev" alt="Plaatje met jouw voorspelde eindstand van de vijf clubs">
 <div class="row"><button type="button" class="reset" id="shareGo" hidden>Deel…</button><a class="reset" id="shareDl" download="kampioen-voorspelling.png">Download plaatje</a></div>
 </div>
 <p class="st" id="shareSt" role="status" aria-live="polite"></p>
@@ -267,6 +268,38 @@ a.reset{display:inline-block;text-decoration:none}
     "PEC Zwolle:h",
     "ADO:a"
    ]
+  },
+  "Twente": {
+   "points": 30,
+   "played": 14,
+   "opp": [
+    "Utrecht:h",
+    "AZ:a",
+    "Excelsior:a",
+    "Ajax:h",
+    "Willem II:h",
+    "NEC:a",
+    "Go Ahead:a",
+    "Sparta:h",
+    "Feyenoord:a",
+    "Fortuna Sittard:h",
+    "Utrecht:a",
+    "Heerenveen:h",
+    "Cambuur:h",
+    "PSV:a",
+    "Excelsior:h",
+    "ADO:a",
+    "AZ:h",
+    "Willem II:a",
+    "Go Ahead:h",
+    "Ajax:a",
+    "Telstar:a",
+    "NEC:h",
+    "Sparta:a",
+    "Groningen:h",
+    "Feyenoord:h",
+    "PEC Zwolle:a"
+   ]
   }
  },
  "hist": {
@@ -281,19 +314,23 @@ a.reset{display:inline-block;text-decoration:none}
   },
   "AZ": {
    "8": 19
+  },
+  "Twente": {
+   "8": 17
   }
  },
  "early": {
   "Feyenoord": "WGWGWWWWWG",
   "Ajax": "WGWVWWGGWW",
   "PSV": "GWWWWWVWVG",
-  "AZ": "wWWWWGWVGV"
+  "AZ": "wWWWWGWVGV",
+  "Twente": "VWWWGWWGVWWGWW"
  }
 }
 </script>
 <script>
 const DATA=JSON.parse(document.getElementById("data").textContent);
-const COL={Feyenoord:["#E2001A","#111111"],Ajax:["#D2122E","#b9bcc2"],PSV:["#D9141C","#2b2f36"],AZ:["#C8102E","#222222"]};
+const COL={Feyenoord:["#E2001A","#111111"],Ajax:["#D2122E","#b9bcc2"],PSV:["#D9141C","#2b2f36"],AZ:["#C8102E","#222222"],Twente:["#7B1FA2","#311B92"]};
 const NAMES=Object.keys(DATA.clubs),KEY="kampioen-2026-27-v2",OLD="kampioen-2026-27";
 const rem=n=>{const c=DATA.clubs[n];return c.opp.map((s,k)=>{const[o,h]=s.split(":");return{r:DATA.first+k,o,home:h==="h"}}).filter(g=>g.r>c.played)};
 let S={};NAMES.forEach(n=>S[n]={});
@@ -308,6 +345,9 @@ const total=n=>DATA.clubs[n].points+rem(n).reduce((a,g)=>a+(S[n][g.r]||0),0);
 const filled=n=>rem(n).filter(g=>S[n][g.r]!=null).length;
 const mirror=v=>v===3?0:v===0?3:v;
 const pts=x=>x===1?"1 punt":x+" punten";
+/* Vul ontbrekende tegenhangers van onderlinge duels aan (bijv. bewaarde invoer van vóór een nieuwe club). */
+function reconcile(){NAMES.forEach(n=>rem(n).forEach(g=>{const v=S[n][g.r];if(v!=null&&S[g.o]&&S[g.o][g.r]==null)S[g.o][g.r]=mirror(v)}))}
+reconcile();
 function leaderText(){
  if(!NAMES.some(n=>filled(n)>0))return"";
  const o=[...NAMES].sort((a,b)=>total(b)-total(a)),t=total(o[0]);
@@ -374,7 +414,7 @@ document.getElementById("reset").onclick=()=>{
 const $=id=>document.getElementById(id);
 
 /* ===== Grafiek en plaatje ===== */
-const PAL={Feyenoord:"#E2001A",Ajax:"#222222",PSV:"#1565C0",AZ:"#E08A00"};
+const PAL={Feyenoord:"#E2001A",Ajax:"#222222",PSV:"#1565C0",AZ:"#E08A00",Twente:"#7B1FA2"};
 const LAST=DATA.first+Math.max(...NAMES.map(n=>DATA.clubs[n].opp.length))-1;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function chartSnaps(n){
@@ -454,7 +494,7 @@ function drawShare(){
  x.fillStyle="#5b6270";x.font=`500 36px ${SANS}`;x.fillText(any?`${top} punten na 34 wedstrijden`:"Vul wedstrijden in op de site",116,456);
  const tots=order.map(total),lo=Math.min(...tots)-6,hi=Math.max(...tots);
  order.forEach((n,i)=>{
-  const y=540+i*170,t=tots[i],frac=.25+.75*(t-lo)/(hi-lo);
+  const y=540+i*140,t=tots[i],frac=.25+.75*(t-lo)/(hi-lo);
   x.fillStyle="#5b6270";x.font=`700 40px ${SERIF}`;x.fillText(String(i+1),72,y+46);
   x.fillStyle="#1c1f23";x.font=`700 46px ${SANS}`;x.fillText(n,140,y+46);
   x.textAlign="right";x.font=`700 58px ${SERIF}`;x.fillText(String(t),1008,y+50);x.textAlign="left";
@@ -575,7 +615,7 @@ async function loadNow(){
  try{
   const d=await rpc("load_prediction",{p_hash:await hashCode(c)});
   if(!d){st("Geen voorspellingen gevonden bij deze code.");return}
-  const k=clean(d);NAMES.forEach(n=>S[n]=k[n]);
+  const k=clean(d);NAMES.forEach(n=>S[n]=k[n]);reconcile();
   code=fmt(c);
   try{localStorage.setItem(CODE_KEY,code);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
   $("codeIn").value="";showCode();render();
