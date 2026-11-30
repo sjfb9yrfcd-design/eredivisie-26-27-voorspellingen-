@@ -2,7 +2,9 @@ name: Stand bijwerken
 
 on:
   schedule:
-    # Maandag 03:00 UTC = 04:00 of 05:00 Nederlandse tijd (nacht van zondag op maandag)
+    # Zondag 21:30 UTC = 22:30 NL in de winter (23:30 in de zomer)
+    - cron: "30 21 * * 0"
+    # Vangnet: maandag 03:00 UTC, voor uitgestelde of late wedstrijden
     - cron: "0 3 * * 1"
   workflow_dispatch:
 
