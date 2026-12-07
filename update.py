@@ -46,14 +46,22 @@ def parse(text):
     return table
 
 
-# Naam in de data -> mogelijke namen op teletekst
-ALIASES = {"Twente": ["FC Twente", "Twente"]}
+# Naam in de data -> woorden waaraan we de club op teletekst herkennen
+ALIASES = {"Twente": ["twente"]}
+
+
+def norm(name):
+    """Kleine letters, zonder leestekens en zonder 'fc'/'sc' enzovoort, zodat 'FC Twente' en 'Twente' gelijk zijn."""
+    n = re.sub(r"[^a-z0-9 ]", " ", name.lower())
+    return " ".join(w for w in n.split() if w not in {"fc", "sc", "sv", "nec."})
 
 
 def lookup(table, club):
-    for name in (club, *ALIASES.get(club, [])):
-        if name in table:
-            return table[name]
+    wanted = {norm(club), *ALIASES.get(club, [])}
+    for name, row in table.items():
+        n = norm(name)
+        if n in wanted or any(w in n.split() for w in wanted):
+            return row
     return None
 
 
@@ -78,7 +86,7 @@ def main():
     for club, c in data["clubs"].items():
         new = lookup(table, club)
         if new is None:
-            sys.exit(f"{club} staat niet in de teletekststand")
+            sys.exit(f"{club} staat niet in de teletekststand. Gevonden namen: {sorted(table)}")
         if new["played"] < c["played"]:
             sys.exit(f"{club}: minder wedstrijden dan eerder ({new['played']} < {c['played']}); niets aangepast")
         h = hist.setdefault(club, {})
